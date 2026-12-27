@@ -1,0 +1,40 @@
+name: Update Pinion Cask
+
+on:
+  schedule:
+    # Check upstream DanielZhangyc/Pinion releases every 6 hours
+    - cron: "29 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-pinion
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check and update Pinion cask
+        id: update
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_pinion.py
+
+      - name: Validate Ruby syntax
+        if: steps.update.outputs.updated == 'true'
+        run: ruby -c Casks/pinion.rb
+
+      - name: Commit and push update
+        if: steps.update.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/pinion.rb README.md
+          git commit -m "pinion: update to ${{ steps.update.outputs.version }}"
+          git push
