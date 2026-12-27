@@ -12,8 +12,7 @@ cask "blockintosh" do
     app "Blockintosh Intel.app"
   end
 
-  url "https://github.com/multision/blockintosh-releases/releases/download/v#{version.csv.first}-#{version.csv.third}.#{version.csv.second}/Blockintosh#{arch}-#{version.csv.first}-build#{version.csv.second}.dmg",
-      verified: "github.com/multision/blockintosh-releases/"
+  url "https://github.com/multision/blockintosh-releases/releases/download/v#{version.csv.first}-#{version.csv.third}.#{version.csv.second}/Blockintosh#{arch}-#{version.csv.first}-build#{version.csv.second}.dmg"
   name "Blockintosh"
   desc "Native launcher for Minecraft Bedrock, Java, Dungeons, and Legends"
   homepage "https://blockintosh.org/"
